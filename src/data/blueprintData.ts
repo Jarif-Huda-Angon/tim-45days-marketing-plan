@@ -120,6 +120,15 @@ export interface MonetizationStep {
   detail: string;
 }
 
+export interface NightlyQuotaItem {
+  id: string;
+  number: string;
+  title: string;
+  targetMetric: string;
+  owner: string;
+  detail: string;
+}
+
 export interface CaseStudyProof {
   id: string;
   client: string;
@@ -228,6 +237,45 @@ export const SCHOLARBRIDGE_MONETIZATION_STEPS: MonetizationStep[] = [
     metric: '$1,000/mo MRR',
     detail:
       'At 1,000 active candidates with a 10% conversion rate, 100 subscribers generate $1,000/month recurring revenue ($12,000/year run-rate) alongside agency retainers.',
+  },
+];
+
+export const NIGHTLY_REPORT_QUOTAS: NightlyQuotaItem[] = [
+  {
+    id: 'nq-1',
+    number: '01',
+    title: 'Cyprus Real Estate Outbound',
+    targetMetric: '15 DMs / night',
+    owner: 'Manzar Bhai · Marketing Lead',
+    detail:
+      '15 personalized Trojan Horse DMs/emails sent with custom 10s AIM motion reels & Nelaza Ltd proof.',
+  },
+  {
+    id: 'nq-2',
+    number: '02',
+    title: 'LinkedIn Warm-Up & Outreach',
+    targetMetric: '15 Comments + 15 DMs',
+    owner: 'Fahim Bhai + Manzar Bhai',
+    detail:
+      '15 strategic comments on target client posts (Fahim Bhai) + 15 connection/value DMs sent off Jarif’s LinkedIn profile (Manzar Bhai).',
+  },
+  {
+    id: 'nq-3',
+    number: '03',
+    title: 'ScholarBridge Distribution',
+    targetMetric: '5 Drops / night',
+    owner: 'Fahim Bhai · Growth Lead',
+    detail:
+      '5 targeted student community posts/comments or short-form demo uploads with direct Google Play + Web link ($10/mo funnel).',
+  },
+  {
+    id: 'nq-4',
+    number: '04',
+    title: 'Pipeline Tracker Updated',
+    targetMetric: '100% Synced Daily',
+    owner: 'Manzar Bhai + Fahim Bhai',
+    detail:
+      'Every reply logged nightly in the Pipeline Tracker as Warm Reply, Loom Audit Sent, or Call Booked.',
   },
 ];
 
@@ -357,13 +405,13 @@ export const TEAM_ROLES: TeamRole[] = [
       },
       {
         id: 'q-m1-3',
-        text: 'DM 10+ decision-makers/day on LinkedIn who engage with Jarif AI, CRM, and e-commerce posts.',
+        text: 'DM 15+ decision-makers/day on LinkedIn who engage with Jarif AI, CRM, and e-commerce posts.',
         cadence: 'Daily',
       },
       {
         id: 'q-m1-4',
-        text: 'Log every prospect & stage move inside the Pipeline Tracker below (DM Sent → Warm → Audit → Call → Closed).',
-        cadence: 'Daily',
+        text: 'Log every reply nightly in the Pipeline Tracker (Warm Reply, Loom Audit, or Call Booked).',
+        cadence: 'Nightly Check-In',
       },
     ],
   },
@@ -406,28 +454,28 @@ export const SPRINT_PHASES: SprintPhase[] = [
     key: 'p1',
     index: '01',
     dayRange: 'Days 01 — 15',
-    title: 'Phase 1: Ignition, Site Setup & List Building',
-    goal: 'Jarif wires booking & UTM tracking on theitmechanics.com while Manzar Bhai & Fahim Bhai launch daily outreach and student drops.',
+    title: 'Phase 1: Ignition, Asset Drops & High-Volume Outbound',
+    goal: '15 days of daily execution (~75 team hrs): scrape 200+ Cyprus targets, send ~225 Trojan DMs + 225 LinkedIn DMs, drop ScholarBridge in 30+ student hubs for 250+ installs, and post 6 showcases.',
     lanes: [
       {
-        lane: '0. Agency Site Setup (Jarif · Days 1–3)',
+        lane: '0. Agency Conversion Plumbing (Jarif · Days 1–3)',
         detail:
-          'Wire 15-min booking link, €149 Starter Sprint checkout, UTM tags, and case study blocks for Nelaza, Liotatis, 4uEducation, Sesula & D-Raw.',
+          'Wire 15-min booking links, €149 Starter Sprint checkout, UTM tags, GA4/Pixel, and all 6 portfolio case blocks on theitmechanics.com while daily outreach starts Day 1.',
       },
       {
-        lane: '1. Cyprus Real Estate & Hospitality (Manzar Bhai)',
+        lane: '1. Cyprus Real Estate & Hospitality Blitz (Manzar Bhai · 15 Days)',
         detail:
-          'Build a verified list of 150 Cyprus real estate agencies + 50 IG-only restaurants/retailers (Limassol, Paphos, Nicosia, Larnaca). Send 15 free AIM assets/day.',
+          'Scrape & qualify 150 Cyprus real estate agencies & independent brokers (Limassol, Paphos, Nicosia, Larnaca, Paralimni) + 50 IG-only cafés/boutiques. Send 15 Trojan Horse DMs/day (~225 personalized DMs in 15 days) with custom 10-sec AIM reels + Nelaza Ltd & Sesula proof.',
       },
       {
-        lane: '2. ScholarBridge Play Store Push (Fahim Bhai)',
+        lane: '2. ScholarBridge ASO & 30+ Student Hubs (Fahim Bhai · 15 Days)',
         detail:
-          'Daily drops in 30+ scholarship & student groups. Target first 250+ Play Store downloads and 15+ authentic 5-star reviews.',
+          'Optimize Google Play Store screenshots, keywords & copy. Run 5 daily drops across 30+ international student groups (FB, Reddit, Discord, WhatsApp/Telegram) — 75+ drops targeting 250+ initial Play Store installs, 5-star reviews & early $10/mo Pro upgrades.',
       },
       {
-        lane: '3. LinkedIn Authority Engine (All 3)',
+        lane: '3. Tech Lead LinkedIn Authority & Warm-Loop (All 3 · 15 Days)',
         detail:
-          'Jarif posts 6 showcases (Nelaza Ltd, 4uEducation CRM, ScholarBridge launch). Fahim Bhai comments daily; Manzar Bhai DMs every liker/commenter.',
+          'Jarif publishes 6 build-in-public posts (Nelaza Ltd portal, 4uEducation AI CRM, ScholarBridge launch, AIM · AI Mechanics reels, Sesula Kalamaki, D-Raw). Fahim Bhai leaves 15 comments/day (225 total); Manzar Bhai DMs 15 engagers & ICP buyers/day (225 DMs).',
       },
     ],
   },
@@ -435,28 +483,28 @@ export const SPRINT_PHASES: SprintPhase[] = [
     key: 'p2',
     index: '02',
     dayRange: 'Days 16 — 30',
-    title: 'Phase 2: Follow-Up Loops, Audits & Momentum',
-    goal: 'Convert silent Day 1–15 prospects via Day 3/7/14 bumps and 60-sec Loom audits into 8–10 discovery calls.',
+    title: 'Phase 2: Follow-Up Loops, Loom Audits & Conversions',
+    goal: 'Convert Days 1–15 leads via Day-3/7/14 bumps + 60-sec Loom audits into 8–12 discovery calls, recruit 5 ambassadors, and grow paid $10/mo ScholarBridge users.',
     lanes: [
       {
-        lane: '1. Multi-Touch Follow-Up & Loom Audits (Manzar Bhai + Jarif)',
+        lane: '1. Multi-Touch Follow-Ups & Loom Audits (Manzar Bhai + Jarif)',
         detail:
-          'Manzar Bhai runs Day-3 and Day-7 follow-ups on warm & silent leads; Jarif sends 60-sec Loom speed/WhatsApp audits pitching the €149 Starter Sprint. Target: 8–10 calls booked.',
+          'Manzar Bhai follows up on all Days 1–15 warm & silent leads alongside 15 fresh DMs/day; Jarif records 60-sec Loom speed/lead-capture audits pitching the €149 Starter Sprint or full portal. Target: 8–12 discovery calls booked.',
       },
       {
-        lane: '2. Hospitality & Retail Quick Wins (Manzar Bhai)',
+        lane: '2. Hospitality & Retail IG-to-Web Rollout (Manzar Bhai + Jarif)',
         detail:
-          'Send instant IG-to-Web preview links generated via AIM (aim.theitmechanics.com) to Cyprus boutiques and cafés referencing Sesula Kalamaki & Liotatis.',
+          'Send instant live IG-to-Web storefront previews powered by AIM · AI Mechanics (aim.theitmechanics.com) to Cyprus boutiques and restaurants backed by Liotatis Lotier & Sesula Kalamaki proof.',
       },
       {
-        lane: '3. ScholarBridge Video & Ambassadors (Fahim Bhai)',
+        lane: '3. ScholarBridge Video Shorts & 5 Ambassadors (Fahim Bhai)',
         detail:
-          'Post 15-sec demo Reels ("Find funded professors in 30s") on TikTok/Shorts/LinkedIn and recruit 5 student ambassadors.',
+          'Publish 15-sec demo Reels/Shorts ("How AI finds funded professors in 30 seconds") on TikTok, Shorts & LinkedIn and recruit 5 university student ambassadors (Bangladesh, India, Nigeria, Pakistan) pushing toward 650+ users & paid $10/mo upgrades.',
       },
       {
-        lane: '4. Deeper Portfolio Showcases (Jarif + Fahim Bhai)',
+        lane: '4. Deeper Engineering Posts & Comment → Connect → DM (Jarif + Fahim Bhai)',
         detail:
-          'Jarif posts 6 deeper builds (Liotatis Lotier e-commerce, AIM · AI Mechanics IG-to-Web, D-Raw). Fahim Bhai amplifies reach via Comment → Connect → DM.',
+          'Jarif posts 6 deeper builds (Liotatis Lotier bilingual e-commerce, AIM · AI Mechanics IG-to-Web workflow, D-Raw architecture). Fahim Bhai + Manzar Bhai execute the LinkedIn Comment → Connect → Value DM loop daily.',
       },
     ],
   },
@@ -464,13 +512,13 @@ export const SPRINT_PHASES: SprintPhase[] = [
     key: 'p3',
     index: '03',
     dayRange: 'Days 31 — 45',
-    title: 'Phase 3: Closing, Retainers & Proof Compounding',
-    goal: 'Close 2–4 core clients + Starter Sprints, upgrade €149 buyers into full portals/retainers, and publish fresh proof.',
+    title: 'Phase 3: Closing, $10/mo App Scale & Retainers',
+    goal: 'Close 2–4 core agency clients, upgrade €149 buyers into full portals/retainers, cross 1,000 ScholarBridge candidates (10% paid = $1,000/mo MRR), and publish fresh proof.',
     lanes: [
       {
         lane: '1. Close Core Builds & €149 Upsells (Jarif + Manzar Bhai)',
         detail:
-          'Close 2–4 paying real estate or hospitality clients (custom portal overhaul or monthly AI reel + lead automation retainer). Upgrade €149 Sprint buyers to full builds.',
+          'Close 2–4 paying Cyprus real estate or hospitality clients (custom portal overhaul or monthly AI reel + lead automation retainer). Upgrade €149 Starter Sprint buyers to full €1,490–€3,500 builds.',
       },
       {
         lane: '2. Google Business Profile & Local SEO (Fahim Bhai)',
@@ -480,12 +528,12 @@ export const SPRINT_PHASES: SprintPhase[] = [
       {
         lane: '3. ScholarBridge 1,000 Candidates → $1,000/mo MRR (Fahim Bhai)',
         detail:
-          'Cross 1,000 candidates on Web & Android and convert 10% (100 students) onto the $10/month Pro plan for $1,000/mo recurring app revenue.',
+          'Cross 1,000 candidates across Web & Android and convert 10% (100 students) onto the $10/month Pro plan for $1,000/mo recurring app revenue, plus publish student testimonials on theitmechanics.com.',
       },
       {
-        lane: '4. LinkedIn Warm Retargeting (Manzar Bhai + Jarif)',
+        lane: '4. LinkedIn Warm Retargeting & Commission Review (Manzar Bhai + Jarif)',
         detail:
-          'Retarget all 45-day warm LinkedIn connections with a direct Q1 website, CRM, or AI automation audit offer and lock in recurring retainers.',
+          'Retarget all 45-day warm LinkedIn connections (agencies, educators, SMEs) with a direct Q1 website, CRM, or AI automation offer and review 45-day KPIs for long-term retainers.',
       },
     ],
   },

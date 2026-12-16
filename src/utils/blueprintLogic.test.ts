@@ -7,6 +7,7 @@ import {
   computeTeamProgress,
   filterPipelineLeads,
   filterRoadmapPhases,
+  formatNightlyQuotaReport,
   formatStandupSummary,
   getNextLeadStage,
   summarizePipeline,
@@ -171,4 +172,26 @@ test('buildUtmUrl attaches campaign tracking parameters cleanly', () => {
     tracked,
     'https://realestate.theitmechanics.com/?utm_source=ig_dm&utm_medium=trojan_reel&utm_campaign=45day_sprint',
   );
+});
+
+test('formatNightlyQuotaReport formats all 4 non-negotiable daily numbers', () => {
+  const report = formatNightlyQuotaReport(
+    summarizePipeline([
+      {
+        id: '1',
+        company: 'Test Realty',
+        contactName: 'Nikos',
+        vertical: 'Cyprus Real Estate',
+        channel: 'WhatsApp',
+        stage: 'Call Booked',
+        estimatedValueEur: 1500,
+        lastTouchNote: 'Booked',
+        updatedAt: 'Today',
+      },
+    ]),
+  );
+  assert.ok(report.includes('15 / 15 Trojan Horse DMs/emails'));
+  assert.ok(report.includes('15 / 15 comments + 15 / 15 value DMs'));
+  assert.ok(report.includes('5 / 5 student community posts'));
+  assert.ok(report.includes('1 Call Booked'));
 });

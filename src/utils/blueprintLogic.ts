@@ -261,3 +261,13 @@ export function buildUtmUrl(params: {
   url.searchParams.set('utm_campaign', params.campaign.trim() || '45day_sprint');
   return url.toString();
 }
+
+export function formatNightlyQuotaReport(pipeline: PipelineSummary): string {
+  return [
+    'TIM Nightly Marketing Check-In (WhatsApp / Notion)',
+    '1. Cyprus Real Estate Outbound (Manzar Bhai): 15 / 15 Trojan Horse DMs/emails sent',
+    '2. LinkedIn Warm-Up & Outreach (Fahim Bhai + Manzar Bhai): 15 / 15 comments + 15 / 15 value DMs sent',
+    '3. ScholarBridge Distribution (Fahim Bhai): 5 / 5 student community posts / short demos with Play Store link',
+    `4. Pipeline Tracker Updated: ${pipeline.stageCounts['Warm Reply']} Warm | ${pipeline.stageCounts['Loom Audit']} Audit Sent | ${pipeline.stageCounts['Call Booked']} Call Booked`,
+  ].join('\n');
+}

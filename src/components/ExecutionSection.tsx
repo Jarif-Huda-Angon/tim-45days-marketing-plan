@@ -1,9 +1,16 @@
-import { RotateCcw } from 'lucide-react';
-import type { PhaseKey, SprintPhase, TeamRole } from '../data/blueprintData';
+import { Copy, RotateCcw } from 'lucide-react';
+import type {
+  NightlyQuotaItem,
+  PhaseKey,
+  SprintPhase,
+  TeamRole,
+} from '../data/blueprintData';
 import type { TeamProgressSummary } from '../utils/blueprintLogic';
 
 interface ExecutionSectionProps {
   roles: TeamRole[];
+  nightlyQuotas: NightlyQuotaItem[];
+  onCopyNightlyReport: () => void;
   checkedQuotaIds: string[];
   teamProgress: TeamProgressSummary;
   onToggleQuota: (id: string) => void;
@@ -15,6 +22,8 @@ interface ExecutionSectionProps {
 
 export function ExecutionSection({
   roles,
+  nightlyQuotas,
+  onCopyNightlyReport,
   checkedQuotaIds,
   teamProgress,
   onToggleQuota,
@@ -127,11 +136,63 @@ export function ExecutionSection({
             );
           })}
         </div>
+        {/* Non-Negotiable Nightly WhatsApp / Notion Report */}
+        <div className="rounded-2xl p-6 sm:p-8 tim-surface space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b tim-divider">
+            <div>
+              <p className="font-mono text-xs font-semibold tim-accent-text">
+                Non-Negotiable Daily Quotas · WhatsApp / Notion Check-In
+              </p>
+              <h3 className="text-xl font-extrabold mt-1">
+                4 Numbers Reported Every Night
+              </h3>
+              <p className="text-xs tim-muted mt-1">
+                Manzar Bhai &amp; Fahim Bhai post these 4 verified daily totals
+                every night to keep Day 1–45 execution on pace.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onCopyNightlyReport}
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-bold tim-surface-alt hover:border-[var(--accent)] cursor-pointer transition-colors min-h-[40px] whitespace-nowrap shrink-0"
+            >
+              <Copy className="h-3.5 w-3.5 tim-accent-text" aria-hidden="true" />
+              <span>Copy Nightly Report</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {nightlyQuotas.map((item) => (
+              <div
+                key={item.id}
+                className="rounded-xl p-4 tim-surface-alt flex flex-col justify-between space-y-3"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                    <span className="font-bold tim-accent-text">
+                      #{item.number}
+                    </span>
+                    <span className="font-bold text-[var(--text-primary)]">
+                      {item.targetMetric}
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-extrabold">{item.title}</h4>
+                  <p className="text-xs tim-muted leading-relaxed">
+                    {item.detail}
+                  </p>
+                </div>
+                <div className="pt-2.5 border-t tim-divider font-mono text-[11px] tim-muted">
+                  {item.owner}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* 45-Day Sprint Roadmap */}
       <section id="roadmap" className="space-y-6 scroll-mt-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs font-semibold tim-accent-text">
               04. Week-by-Week Execution
@@ -144,7 +205,7 @@ export function ExecutionSection({
           <div
             role="tablist"
             aria-label="Filter sprint phases"
-            className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl tim-surface"
+            className="flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-1 rounded-xl tim-surface shrink-0"
           >
             {(
               [

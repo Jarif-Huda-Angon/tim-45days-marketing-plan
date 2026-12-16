@@ -6,6 +6,7 @@ import {
   DEFAULT_SCHOLARBRIDGE_ASSUMPTIONS,
   GROWTH_PILLARS,
   INITIAL_SEED_LEADS,
+  NIGHTLY_REPORT_QUOTAS,
   OFFER_LADDER,
   PORTFOLIO_CASE_PROOFS,
   SCHOLARBRIDGE_MONETIZATION_STEPS,
@@ -23,6 +24,7 @@ import {
   calculateScholarBridgeRevenue,
   computeTeamProgress,
   filterRoadmapPhases,
+  formatNightlyQuotaReport,
   formatStandupSummary,
   getNextLeadStage,
   summarizePipeline,
@@ -290,6 +292,11 @@ export default function App() {
     copyToClipboard(summary, 'Copied daily standup summary!');
   }
 
+  function handleCopyNightlyReport() {
+    const report = formatNightlyQuotaReport(pipelineSummary);
+    copyToClipboard(report, 'Copied 4-number nightly WhatsApp report!');
+  }
+
   return (
     <div className="min-h-screen flex flex-col">
       <HeaderBar onJumpToAddLead={handleJumpToAddLead} />
@@ -312,6 +319,8 @@ export default function App() {
 
         <ExecutionSection
           roles={TEAM_ROLES}
+          nightlyQuotas={NIGHTLY_REPORT_QUOTAS}
+          onCopyNightlyReport={handleCopyNightlyReport}
           checkedQuotaIds={checkedQuotaIds}
           teamProgress={teamProgress}
           onToggleQuota={toggleQuota}
