@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIM — 45-Day Growth & Execution Blueprint</title>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom Theme Variables: Dark (Obsidian & Crimson) vs Light (Pinky-White & Light Neon Red) */
+    :root {
+      --bg-canvas: #FFF5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-alt: #FFEBEF;
+      --text-primary: #141115;
+      --text-secondary: #574B52;
+      --accent: #FF2E54;
+      --accent-soft: rgba(255, 46, 84, 0.12);
+      --border-color: rgba(255, 46, 84, 0.22);
+      --glow: 0 12px 32px -8px rgba(255, 46, 84, 0.22);
+    }
+
+    html.dark {
+      --bg-canvas: #070709;
+      --bg-surface: #111115;
+      --bg-surface-alt: #18181F;
+      --text-primary: #F5F5F7;
+      --text-secondary: #9CA3AF;
+      --accent: #FF1E42;
+      --accent-soft: rgba(255, 30, 66, 0.14);
+      --border-color: rgba(255, 30, 66, 0.24);
+      --glow: 0 12px 36px -8px rgba(255, 30, 66, 0.28);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .tim-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+    }
+
+    .tim-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
+    }
+
+    .tim-surface-alt {
+      background-color: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+    }
+
+    .tim-accent-text {
+      color: var(--accent);
+    }
+
+    .tim-accent-bg {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tim-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+    }
+
+    .tim-muted {
+      color: var(--text-secondary);
+    }
+
+    /* Animated Connector Pulse */
+    @keyframes pulseLine {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .pulse-connector {
+      animation: pulseLine 2.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-2xl transition-all duration-300" style="background-color: var(--accent);">
+    <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="border-color: var(--border-color); background-color: color-mix(in srgb, var(--bg-canvas) 84%, transparent);">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Custom TIM Geometric SVG Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl tim-accent-bg shadow-lg transition-transform group-hover:scale-105">
+          <svg class="h-6 w-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 8H27V12.5H18.25V25H13.75V12.5H5V8Z" fill="currentColor"/>
+            <circle cx="24.5" cy="22.5" r="2.5" fill="currentColor"/>
+            <path d="M7.5 16.5H10.5V25H7.5V16.5Z" fill="currentColor" fill-opacity="0.75"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-extrabold tracking-tight">TIM</span>
+            <span class="rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider tim-pill">45-Day Sprint</span>
+          </div>
+          <p class="font-mono text-[11px] tim-muted hidden sm:block">Think Simple || Create Unique</p>
+        </div>
+      </a>
+
+      <!-- Quick Jump Navigation -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <a href="#flywheel" class="tim-muted hover:opacity-80 transition">1. The Flywheel</a>
+        <a href="#roles" class="tim-muted hover:opacity-80 transition">2. Team Roles</a>
+        <a href="#roadmap" class="tim-muted hover:opacity-80 transition">3. 45-Day Plan</a>
+        <a href="#funnel" class="tim-muted hover:opacity-80 transition">4. Trojan Funnel</a>
+        <a href="#arsenal" class="tim-muted hover:opacity-80 transition">5. Links & Scripts</a>
+      </nav>
+
+      <!-- Dual Theme Switcher -->
+      <button id="theme-toggle" type="button" class="flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-bold uppercase tracking-wider tim-card cursor-pointer" aria-label="Toggle color theme">
+        <span id="theme-dot" class="h-2.5 w-2.5 rounded-full tim-accent-bg"></span>
+        <span id="theme-label">Dark: Crimson</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-16">
+
+    <!-- HERO & VISUAL GROWTH FLYWHEEL -->
+    <section id="flywheel" class="pt-2">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs font-bold tracking-wide tim-pill">
+          <span><strong class="tim-accent-text">T</strong>hink</span>
+          <span>•</span>
+          <span><strong class="tim-accent-text">I</strong>nnovate</span>
+          <span>•</span>
+          <span><strong class="tim-accent-text">M</strong>ake Impact</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Our 45-Day Plan to Land <span class="tim-accent-text">2–4 Paying Clients</span> & Scale Globally
+        </h1>
+
+        <p class="text-base sm:text-lg tim-muted leading-relaxed">
+          One unified domain (<strong class="font-mono">theitmechanics.com</strong>), three focused growth lanes, and zero confusion. Here is the exact visual playbook for how our team turns daily outreach into closed deals.
+        </p>
+      </div>
+
+      <!-- Visual 3-Pillar Flywheel Diagram -->
+      <div class="mt-10 rounded-3xl p-6 sm:p-8 tim-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b" style="border-color: var(--border-color);">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider tim-accent-text">Step 0 — The Big Picture</span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-0.5">How The 3 Engines Feed Each Other</h2>
+          </div>
+          <span class="font-mono text-xs tim-muted">All Roads Lead to → theitmechanics.com</span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+          <!-- Pillar 1 -->
+          <div class="rounded-2xl p-5 tim-surface-alt flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg px-2.5 py-1 font-mono text-xs font-bold tim-accent-bg">PILLAR 01 • CASHFLOW</span>
+                <span class="font-mono text-xs font-semibold tim-muted">Primary Goal</span>
+              </div>
+              <h3 class="text-lg font-extrabold mt-4">Cyprus Real Estate</h3>
+              <p class="font-mono text-xs tim-accent-text mt-0.5">realestate.theitmechanics.com</p>
+              <p class="text-sm tim-muted mt-3 leading-relaxed">
+                Hunt high-ticket Cyprus agencies & developers using our live <strong>Nelaza Ltd</strong> build + free AI property motion reels as a door-opener.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--border-color);">
+              <span>Target Outcome:</span>
+              <span class="tim-accent-text">2–4 Paying Clients</span>
+            </div>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="rounded-2xl p-5 tim-surface-alt flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg px-2.5 py-1 font-mono text-xs font-bold tim-pill">PILLAR 02 • SAAS TRACTION</span>
+                <span class="font-mono text-xs font-semibold tim-muted">Play Store Live</span>
+              </div>
+              <h3 class="text-lg font-extrabold mt-4">ScholarBridge App</h3>
+              <p class="font-mono text-xs tim-accent-text mt-0.5">scholarbridge.jaarif.com + Android</p>
+              <p class="text-sm tim-muted mt-3 leading-relaxed">
+                Push our newly published Google Play app across global student hubs to build rapid user downloads, reviews, and live product proof.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--border-color);">
+              <span>Target Outcome:</span>
+              <span class="tim-accent-text">1,000+ Active Users</span>
+            </div>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="rounded-2xl p-5 tim-surface-alt flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg px-2.5 py-1 font-mono text-xs font-bold tim-pill">PILLAR 03 • TRUST VAULT</span>
+                <span class="font-mono text-xs font-semibold tim-muted">Founder Brand</span>
+              </div>
+              <h3 class="text-lg font-extrabold mt-4">Jarif's Personal LinkedIn</h3>
+              <p class="font-mono text-xs tim-accent-text mt-0.5">AI Demos • CRMs • Case Studies</p>
+              <p class="text-sm tim-muted mt-3 leading-relaxed">
+                Jarif uploads real AI & software builds 3x/week. Marketers use those posts as live proof to DM agency owners, educators, and SMEs.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color: var(--border-color);">
+              <span>Target Outcome:</span>
+              <span class="tim-accent-text">Inbound + Warm DMs</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t" style="border-color: var(--border-color);">
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold tim-accent-text">45 Days</div>
+            <div class="text-xs font-semibold tim-muted mt-1">Focused Sprint Window</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold">150+</div>
+            <div class="text-xs font-semibold tim-muted mt-1">Cyprus Realtors Contacted</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold">18 Posts</div>
+            <div class="text-xs font-semibold tim-muted mt-1">Founder AI & App Showcases</div>
+          </div>
+          <div class="text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold tim-accent-text">2–4 Deals</div>
+            <div class="text-xs font-semibold tim-muted mt-1">Minimum Closed Clients</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TEAM ROLES & INTERACTIVE DAILY QUOTAS -->
+    <section id="roles" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider tim-accent-text">Step 1 — Clear Lanes</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Who Does What Every Day</h2>
+        </div>
+        <div class="font-mono text-xs font-bold px-3 py-1.5 rounded-lg tim-pill">
+          Daily Team Checklist: <span id="quota-counter">0 / 9 Done</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Jarif Card -->
+        <div class="rounded-2xl p-6 tim-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase tim-accent-text">Founder & Tech Lead</span>
+              <span class="rounded-md px-2 py-0.5 font-mono text-[11px] tim-surface-alt">30–45 min/day</span>
+            </div>
+            <h3 class="text-xl font-extrabold mt-2">Jarif</h3>
+            <p class="text-xs tim-muted mt-1">Builds the products, runs AIM demos, and closes discovery calls.</p>
+
+            <div class="mt-5 space-y-3">
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Upload <strong>3 LinkedIn posts/week</strong> (AI reels, ScholarBridge Play Store, Nelaza & 4uEducation builds).</span>
+              </label>
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Use <strong>AIM (aim.theitmechanics.com)</strong> to generate 10-sec AI motion reels & instant IG-to-website demos for hot leads.</span>
+              </label>
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Take <strong>15-min closing calls</strong> booked by Marketer 1 & 2.</span>
+              </label>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t text-xs font-mono tim-muted" style="border-color: var(--border-color);">
+            Focus: Product Proof, AIM Demos & Closing Calls
+          </div>
+        </div>
+
+        <!-- Marketer 1 Card -->
+        <div class="rounded-2xl p-6 tim-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase tim-accent-text">Marketer 01</span>
+              <span class="rounded-md px-2 py-0.5 font-mono text-[11px] tim-accent-bg">Cashflow Hunter</span>
+            </div>
+            <h3 class="text-xl font-extrabold mt-2">Real Estate & B2B Outbound</h3>
+            <p class="text-xs tim-muted mt-1">Owns Cyprus Real Estate outreach and LinkedIn B2B lead generation.</p>
+
+            <div class="mt-5 space-y-3">
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Send <strong>15 Trojan Horse DMs/day</strong> (IG, LinkedIn, WhatsApp) to Cyprus real estate agencies.</span>
+              </label>
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>DM <strong>10+ founders/day</strong> on LinkedIn who engage with Jarif's AI & CRM posts.</span>
+              </label>
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Log every reply in tracker (<strong>Warm → Audit → Call Booked</strong>).</span>
+              </label>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t text-xs font-mono tim-muted" style="border-color: var(--border-color);">
+            KPI: 15 DMs/day • 2–4 Closed Clients
+          </div>
+        </div>
+
+        <!-- Marketer 2 Card -->
+        <div class="rounded-2xl p-6 tim-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase tim-accent-text">Marketer 02</span>
+              <span class="rounded-md px-2 py-0.5 font-mono text-[11px] tim-pill">SaaS & Amplifier</span>
+            </div>
+            <h3 class="text-xl font-extrabold mt-2">ScholarBridge & LinkedIn Engine</h3>
+            <p class="text-xs tim-muted mt-1">Drives Play Store installs and warms up Jarif's LinkedIn network.</p>
+
+            <div class="mt-5 space-y-3">
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Post <strong>5 daily drops</strong> of ScholarBridge (Google Play link) in student FB, Reddit & WhatsApp groups.</span>
+              </label>
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Leave <strong>15 thoughtful comments/day</strong> from Jarif's LinkedIn on target CEO & agency posts.</span>
+              </label>
+              <label class="flex items-start gap-3 text-sm cursor-pointer select-none">
+                <input type="checkbox" class="quota-check mt-1 h-4 w-4 accent-rose-600 rounded" />
+                <span>Repurpose Jarif's demos into <strong>Short Reels/TikToks</strong> for ScholarBridge & Project BaBa.</span>
+              </label>
+            </div>
+          </div>
+          <div class="mt-6 pt-3 border-t text-xs font-mono tim-muted" style="border-color: var(--border-color);">
+            KPI: 1,000+ App Users • LinkedIn Reach
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE 45-DAY VISUAL TIMELINE -->
+    <section id="roadmap" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider tim-accent-text">Step 2 — Week-by-Week Execution</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">The 45-Day Sprint Roadmap</h2>
+        </div>
+
+        <!-- Phase Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setPhase('all')" id="btn-all" class="phase-btn rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer tim-accent-bg">All 45 Days</button>
+          <button onclick="setPhase('p1')" id="btn-p1" class="phase-btn rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer tim-card">Days 1–15: Ignition</button>
+          <button onclick="setPhase('p2')" id="btn-p2" class="phase-btn rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer tim-card">Days 16–30: Momentum</button>
+          <button onclick="setPhase('p3')" id="btn-p3" class="phase-btn rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer tim-card">Days 31–45: Closing</button>
+        </div>
+      </div>
+
+      <!-- Visual Timeline Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- PHASE 1 -->
+        <div data-phase="p1" class="phase-card rounded-2xl p-6 tim-card space-y-5">
+          <div class="flex items-center justify-between border-b pb-4" style="border-color: var(--border-color);">
+            <div>
+              <span class="font-mono text-xs font-bold tim-accent-text">DAYS 01 — 15</span>
+              <h3 class="text-xl font-extrabold">Phase 1: Ignition & List Building</h3>
+            </div>
+            <span class="h-9 w-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm tim-pill">01</span>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">1. Cyprus Real Estate</div>
+              <p class="mt-1">Build a list of <strong>150 Cyprus agencies</strong> (Limassol, Paphos, Nicosia, Larnaca). Send 10–15 free AI motion reels/day + <strong>Nelaza Ltd</strong> case study.</p>
+            </div>
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">2. ScholarBridge (Play Store)</div>
+              <p class="mt-1">Daily drops in <strong>30+ scholarship & student groups</strong>. Goal: First <strong>250+ Play Store downloads</strong> & initial 5-star reviews.</p>
+            </div>
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">3. LinkedIn Personal Brand</div>
+              <p class="mt-1">Jarif posts <strong>6 showcases</strong> (Nelaza Ltd, 4uEducation CRM, ScholarBridge Play launch). Marketers DM every liker/commenter.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 2 -->
+        <div data-phase="p2" class="phase-card rounded-2xl p-6 tim-card space-y-5">
+          <div class="flex items-center justify-between border-b pb-4" style="border-color: var(--border-color);">
+            <div>
+              <span class="font-mono text-xs font-bold tim-accent-text">DAYS 16 — 30</span>
+              <h3 class="text-xl font-extrabold">Phase 2: Audits & Momentum</h3>
+            </div>
+            <span class="h-9 w-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm tim-pill">02</span>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">1. Cyprus Real Estate</div>
+              <p class="mt-1">Follow up on warm replies with a <strong>60-sec Loom website audit</strong>. Pitch the <strong>€149 Starter Sprint</strong> or custom portal build. Target: <strong>8–10 calls booked</strong>.</p>
+            </div>
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">2. ScholarBridge (Play Store)</div>
+              <p class="mt-1">Post 15-sec screen demo Reels ("Find funded professors in 30s") on TikTok/Shorts/LinkedIn + recruit <strong>5 student ambassadors</strong>.</p>
+            </div>
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">3. LinkedIn Personal Brand</div>
+              <p class="mt-1">Jarif posts <strong>6 more builds</strong> (Liotatis Lotier e-commerce, Project BaBa IG-to-Web, D-Raw). Run the <strong>Comment → Connect → DM</strong> loop.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHASE 3 -->
+        <div data-phase="p3" class="phase-card rounded-2xl p-6 tim-card space-y-5">
+          <div class="flex items-center justify-between border-b pb-4" style="border-color: var(--border-color);">
+            <div>
+              <span class="font-mono text-xs font-bold tim-accent-text">DAYS 31 — 45</span>
+              <h3 class="text-xl font-extrabold">Phase 3: Closing & Retainers</h3>
+            </div>
+            <span class="h-9 w-9 rounded-xl flex items-center justify-center font-mono font-bold text-sm tim-accent-bg">03</span>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">1. Cyprus Real Estate</div>
+              <p class="mt-1">Close <strong>2–4 paying real estate clients</strong> (website overhaul or monthly AI reel + lead automation retainer). Turn wins into new LinkedIn proof.</p>
+            </div>
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">2. ScholarBridge (Play Store)</div>
+              <p class="mt-1">Cross <strong>1,000+ active users</strong> across Web & Android. Feature student success screenshots on <strong>theitmechanics.com</strong>.</p>
+            </div>
+            <div class="rounded-xl p-3.5 tim-surface-alt">
+              <div class="font-mono text-[11px] font-bold tim-accent-text uppercase">3. LinkedIn Personal Brand</div>
+              <p class="mt-1">Retarget all 45-day warm LinkedIn connections with a direct offer for custom websites, CRMs, or AI automation. Lock in long-term team split.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: THE TROJAN HORSE SALES FUNNEL (HOW WE CONVERT STRANGERS) -->
+    <section id="funnel" class="rounded-3xl p-6 sm:p-8 tim-card space-y-6">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider tim-accent-text">Step 3 — Why Clients Say Yes</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">The "Trojan Horse" Conversion Funnel</h2>
+        <p class="text-sm tim-muted mt-1">We never beg with cold spam. We deliver a free custom AI asset first so prospects immediately trust our speed and quality.</p>
+      </div>
+
+      <!-- 4-Step Horizontal Visual Flow -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 tim-surface-alt relative">
+          <div class="font-mono text-xs font-bold tim-accent-text">STEP 01 • POWERED BY AIM</div>
+          <h4 class="text-base font-extrabold mt-1.5">Free AI Reel or IG Website</h4>
+          <p class="text-xs tim-muted mt-2 leading-relaxed">Use <strong>AIM (aim.theitmechanics.com)</strong> to turn listing photos into a 10s AI video reel or generate an instant website from their IG URL.</p>
+          <div class="mt-4 inline-block rounded-md px-2 py-1 font-mono text-[11px] font-bold tim-pill">Cost to Client: €0</div>
+        </div>
+
+        <div class="rounded-2xl p-5 tim-surface-alt relative">
+          <div class="font-mono text-xs font-bold tim-accent-text">STEP 02 • THE HOOK</div>
+          <h4 class="text-base font-extrabold mt-1.5">Zero-Pitch DM + Proof</h4>
+          <p class="text-xs tim-muted mt-2 leading-relaxed">Send the video with: <em>"Made this for your listing, feel free to post it."</em> Mention our live <strong>Nelaza Ltd</strong> build.</p>
+          <div class="mt-4 inline-block rounded-md px-2 py-1 font-mono text-[11px] font-bold tim-pill">Goal: Start Conversation</div>
+        </div>
+
+        <div class="rounded-2xl p-5 tim-surface-alt relative">
+          <div class="font-mono text-xs font-bold tim-accent-text">STEP 03 • THE PIVOT</div>
+          <h4 class="text-base font-extrabold mt-1.5">60-Sec Loom Audit</h4>
+          <p class="text-xs tim-muted mt-2 leading-relaxed">Once they reply "Thanks!", show 2 quick fixes on their current site's mobile speed or WhatsApp lead capture.</p>
+          <div class="mt-4 inline-block rounded-md px-2 py-1 font-mono text-[11px] font-bold tim-pill">Goal: 15-Min Call</div>
+        </div>
+
+        <div class="rounded-2xl p-5 tim-surface-alt relative border-2" style="border-color: var(--accent);">
+          <div class="font-mono text-xs font-bold tim-accent-text">STEP 04 • THE CLOSE</div>
+          <h4 class="text-base font-extrabold mt-1.5">€149 Sprint or Full Build</h4>
+          <p class="text-xs tim-muted mt-2 leading-relaxed">Close either a low-friction <strong>€149 AI Reel & Audit Pack</strong> or a full custom Real Estate Portal + Monthly Retainer.</p>
+          <div class="mt-4 inline-block rounded-md px-2 py-1 font-mono text-[11px] font-bold tim-accent-bg">Target: 2–4 Clients</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ONE-CLICK MARKETER ARSENAL (LINKS & COPY-PASTE SCRIPTS) -->
+    <section id="arsenal" class="space-y-6">
+      <div>
+        <span class="font-mono text-xs font-bold uppercase tracking-wider tim-accent-text">Step 4 — Ready-to-Use Toolkit</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Unified Links & Outreach Scripts</h2>
+        <p class="text-sm tim-muted mt-1">Everything lives under <strong class="font-mono">theitmechanics.com</strong> (plus ScholarBridge on Google Play). Click any button to copy instantly.</p>
+      </div>
+
+      <!-- Unified Links Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-2xl p-4 tim-card flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tim-accent-text">Mother Ship Agency</span>
+            <h4 class="font-bold text-base mt-0.5">TIM Main Hub</h4>
+            <p class="font-mono text-xs tim-muted truncate mt-1">https://theitmechanics.com</p>
+          </div>
+          <button onclick="copyText('https://theitmechanics.com', 'Copied TIM Main URL!')" class="w-full rounded-xl py-2 text-xs font-bold tim-pill hover:opacity-90 cursor-pointer">Copy URL</button>
+        </div>
+
+        <div class="rounded-2xl p-4 tim-card flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tim-accent-text">Pillar 1 • Primary Offer</span>
+            <h4 class="font-bold text-base mt-0.5">TIM Real Estate</h4>
+            <p class="font-mono text-xs tim-muted truncate mt-1">https://realestate.theitmechanics.com</p>
+          </div>
+          <button onclick="copyText('https://realestate.theitmechanics.com', 'Copied Real Estate URL!')" class="w-full rounded-xl py-2 text-xs font-bold tim-accent-bg hover:opacity-90 cursor-pointer">Copy URL</button>
+        </div>
+
+        <div class="rounded-2xl p-4 tim-card flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tim-accent-text">AI Reel & IG-to-Web Engine</span>
+            <h4 class="font-bold text-base mt-0.5">AIM (Image → Reel & IG → Site)</h4>
+            <p class="font-mono text-xs tim-muted truncate mt-1">https://aim.theitmechanics.com</p>
+          </div>
+          <button onclick="copyText('https://aim.theitmechanics.com', 'Copied AIM Engine URL!')" class="w-full rounded-xl py-2 text-xs font-bold tim-accent-bg hover:opacity-90 cursor-pointer">Copy AIM URL</button>
+        </div>
+
+        <div class="rounded-2xl p-4 tim-card flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tim-accent-text">Pillar 2 • Play Store Live</span>
+            <h4 class="font-bold text-base mt-0.5">ScholarBridge App</h4>
+            <p class="font-mono text-xs tim-muted truncate mt-1">https://scholarbridge.jaarif.com</p>
+          </div>
+          <button onclick="copyText('https://scholarbridge.jaarif.com', 'Copied ScholarBridge URL!')" class="w-full rounded-xl py-2 text-xs font-bold tim-pill hover:opacity-90 cursor-pointer">Copy URL</button>
+        </div>
+
+        <div class="rounded-2xl p-4 tim-card flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tim-accent-text">Cyprus Client Proof</span>
+            <h4 class="font-bold text-base mt-0.5">Nelaza Ltd & Liotatis</h4>
+            <p class="font-mono text-xs tim-muted truncate mt-1">nelazaltd.com | liotatislotier.com</p>
+          </div>
+          <button onclick="copyText('Live Cyprus Builds: https://nelazaltd.com (Real Estate) & https://liotatislotier.com (E-Commerce)', 'Copied Cyprus Proof Links!')" class="w-full rounded-xl py-2 text-xs font-bold tim-pill hover:opacity-90 cursor-pointer">Copy Proof Links</button>
+        </div>
+
+        <div class="rounded-2xl p-4 tim-card flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono text-[10px] font-bold uppercase tim-accent-text">Custom CRM & Hospitality</span>
+            <h4 class="font-bold text-base mt-0.5">4uEducation & Sesula Kalamaki</h4>
+            <p class="font-mono text-xs tim-muted truncate mt-1">Custom Admissions CRM & Cyprus Dining</p>
+          </div>
+          <button onclick="copyText('Custom Systems: 4uEducation Admissions CRM & Sesula Kalamaki Cyprus Restaurant Web Platform', 'Copied CRM & Hospitality Proof!')" class="w-full rounded-xl py-2 text-xs font-bold tim-pill hover:opacity-90 cursor-pointer">Copy Case Proof</button>
+        </div>
+      </div>
+
+      <!-- Copy-Paste Outreach Scripts -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Script 1 -->
+        <div class="rounded-2xl p-5 tim-card flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold tim-accent-text">SCRIPT A • REAL ESTATE</span>
+              <span class="font-mono text-[11px] tim-muted">IG / WhatsApp / LinkedIn</span>
+            </div>
+            <p id="script-re" class="mt-3 rounded-xl p-3.5 text-xs leading-relaxed tim-surface-alt">Hi [Name], love the [Property Name] listing on your page. Quick gift—our team at TIM (realestate.theitmechanics.com) turned two of your listing photos into a 10-second AI motion reel [attach video]. No strings attached, feel free to post it! We built Nelaza Ltd's property portal here in Cyprus—open to a quick 2-minute video audit on boosting your listing leads?</p>
+          </div>
+          <button onclick="copyFromElement('script-re', 'Real Estate Trojan DM copied!')" class="w-full rounded-xl py-2.5 text-xs font-bold tim-accent-bg cursor-pointer">Copy Real Estate DM</button>
+        </div>
+
+        <!-- Script 2 -->
+        <div class="rounded-2xl p-5 tim-card flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold tim-accent-text">SCRIPT B • LINKEDIN WARM DM</span>
+              <span class="font-mono text-[11px] tim-muted">Founders & Agencies</span>
+            </div>
+            <p id="script-li" class="mt-3 rounded-xl p-3.5 text-xs leading-relaxed tim-surface-alt">Hey [Name], appreciate you checking out my recent breakdown on [Nelaza / 4uEducation CRM / AI Automation]. Saw you're scaling [Their Company]—we build custom high-speed websites, B2B CRMs, and AI workflow engines under TIM (theitmechanics.com). Are you currently looking to upgrade your web platform or automate any manual lead pipelines this quarter?</p>
+          </div>
+          <button onclick="copyFromElement('script-li', 'LinkedIn Outreach DM copied!')" class="w-full rounded-xl py-2.5 text-xs font-bold tim-pill cursor-pointer">Copy LinkedIn DM</button>
+        </div>
+
+        <!-- Script 3 -->
+        <div class="rounded-2xl p-5 tim-card flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold tim-accent-text">SCRIPT C • SCHOLARBRIDGE</span>
+              <span class="font-mono text-[11px] tim-muted">Student Groups & Reddit</span>
+            </div>
+            <p id="script-sb" class="mt-3 rounded-xl p-3.5 text-xs leading-relaxed tim-surface-alt">Stop spending weeks manually digging through university faculty pages for funded MS/PhD scholarships. We just launched ScholarBridge on the Google Play Store—an AI app that matches your profile with funded scholarships & professors and tracks outreach in one place. Try it free on Web (https://scholarbridge.jaarif.com) or Android Play Store!</p>
+          </div>
+          <button onclick="copyFromElement('script-sb', 'ScholarBridge Post copied!')" class="w-full rounded-xl py-2.5 text-xs font-bold tim-pill cursor-pointer">Copy ScholarBridge Post</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t py-8" style="border-color: var(--border-color);">
+    <div class="mx-auto flex max-w-7xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 text-xs tim-muted">
+      <div class="font-mono font-bold">
+        <span class="tim-accent-text">T</span>hink • <span class="tim-accent-text">I</span>nnovate • <span class="tim-accent-text">M</span>ake Impact — <span class="underline">theitmechanics.com</span>
+      </div>
+      <div class="font-mono">Think Simple || Create Unique</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Logic -->
+  <script>
+    // 1. Dual Theme Switcher (Dark: Black + Red | Light: Pinky-White + Light Neon Red)
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeLabel = document.getElementById('theme-label');
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeLabel.textContent = isDark ? 'Dark: Crimson' : 'Light: Neon Rose';
+    });
+
+    // 2. Interactive Daily Quota Counter
+    const checkboxes = document.querySelectorAll('.quota-check');
+    const counterEl = document.getElementById('quota-counter');
+
+    checkboxes.forEach((box) => {
+      box.addEventListener('change', () => {
+        const checkedCount = document.querySelectorAll('.quota-check:checked').length;
+        counterEl.textContent = `${checkedCount} / ${checkboxes.length} Done`;
+      });
+    });
+
+    // 3. Phase Filter Logic for 45-Day Timeline
+    function setPhase(phase) {
+      const cards = document.querySelectorAll('.phase-card');
+      const buttons = document.querySelectorAll('.phase-btn');
+
+      buttons.forEach((btn) => {
+        btn.classList.remove('tim-accent-bg');
+        btn.classList.add('tim-card');
+      });
+
+      const activeBtn = document.getElementById(`btn-${phase}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('tim-card');
+        activeBtn.classList.add('tim-accent-bg');
+      }
+
+      cards.forEach((card) => {
+        if (phase === 'all' || card.dataset.phase === phase) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 4. Safe Clipboard Helper (Uses execCommand fallback for iframe compatibility)
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Press Ctrl+C to copy');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function copyFromElement(elementId, successMsg) {
+      const el = document.getElementById(elementId);
+      if (el) {
+        copyText(el.innerText.trim(), successMsg);
+      }
+    }
+  </script>
+</body>
+</html>
