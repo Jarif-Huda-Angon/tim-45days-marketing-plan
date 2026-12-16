@@ -370,7 +370,7 @@ export const TEAM_ROLES: TeamRole[] = [
   {
     id: 'role-m2',
     name: 'Fahim Bhai',
-    title: 'Second Marketer · Growth & SaaS',
+    title: 'Growth Lead',
     timeBudget: '2.5 hrs/day',
     laneBadge: 'ScholarBridge & LinkedIn Engine',
     summary:
